@@ -53,15 +53,3 @@ Bukkit 模块本来就依赖 paperlib）：
   `org/popcraft/chunky/lmili/scheduler/*` 与 `lmili.json`
   （适配类经反射字符串加载）。
 
-## 验证结果
-
-- 项目构建（Gradle）未完成：wrapper 需下载 Gradle 9.9.4，Java 经代理下载超时；
-  未重试。构建命令（有网时）：`./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1g :chunky-bukkit:shadowJar`
-  （删 `.git` 后版本号为 1.5.0，build number 取不到时为 0）。
-- javac 验证通过：common + bukkit + paperlib + nbt 全部 153 个源码文件，
-  classpath 为 paper-api 26.3.build.186-stable + lmili-api 26.3-R0.2
-  （本地 jar）+ gson/brigadier/bungeecord-chat/bstats/guava/lz4/adventure，
-  WorldBorder 两个类用最小 stub；179 个 class，适配层 13 个 class 齐全。
-  注：真实构建 bukkit 模块以 spigot-api 编译，本次 javac 用 paper-api，
-  差异点在上游已有代码，适配层本身只引用 Bukkit 类型签名。
-- 未做 LMili 实机运行验证。
